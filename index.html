@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bozz Auto Studio | Premium Araç Bakım ve Detay</title>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=JetBrains+Mono:wght@600&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Özel CSS Dosyamız -->
+    <link href="style.css" rel="stylesheet" />
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#522300",
+                        "on-surface-variant": "#dec1b1",
+                        "primary-fixed": "#ffdbc8",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-tertiary": "#2f3131",
+                        "on-primary-container": "#582600",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#ffb68b",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#9d9d9d",
+                        "secondary-fixed": "#e5e2e1",
+                        "inverse-primary": "#994700",
+                        "on-primary-fixed": "#321300",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#313030",
+                        "outline": "#a68b7d",
+                        "on-secondary-fixed-variant": "#474746",
+                        "tertiary": "#c7c6c6",
+                        "on-primary-fixed-variant": "#743400",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "error-container": "#93000a",
+                        "surface-variant": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#474746",
+                        "surface-container": "#201f1f",
+                        "surface": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-container": "#343535",
+                        "surface-container-high": "#2a2a2a",
+                        "primary": "#ffb68b",
+                        "background": "#131313",
+                        "primary-container": "#f47c20",
+                        "surface-bright": "#3a3939",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-tint": "#ffb68b",
+                        "secondary": "#c8c6c5",
+                        "outline-variant": "#574237",
+                        "tertiary-fixed": "#e3e2e2",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed-variant": "#464747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "margin-tablet": "40px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "button": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-white">
+
+    <!-- Toast bildirimleri -->
+    <div aria-live="polite" id="toastContainer"></div>
+
+    <!-- Üst Menü -->
+    <nav class="bg-background/90 backdrop-blur-md fixed top-0 w-full z-50 transition-all duration-300" id="topNav">
+        <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <a class="text-headline-md font-headline-md font-bold tracking-tighter text-primary" data-scroll-to-top="" href="#">BOZZ AUTO</a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="text-button font-button text-primary font-bold border-b-2 border-primary pb-1" href="#services">Hizmetlerimiz</a>
+                <a class="text-button font-button text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">Hakkımızda</a>
+                <a class="text-button font-button text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contact">İletişim</a>
+            </div>
+            <div class="hidden md:flex gap-4 items-center">
+                <button class="font-button text-button bg-primary-container text-black uppercase px-6 py-2 rounded hover:bg-[#d66b1a] transition-colors" data-scroll-to="contact">Randevu Al</button>
+            </div>
+            <!-- Mobil Menü Butonu (Touch Target büyütüldü) -->
+            <button class="md:hidden text-primary p-2 -mr-2" id="mobileMenuBtn" aria-label="Menüyü Aç">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobil Menü Arka Plan Karartması (Yeni Eklendi) -->
+    <div id="menuBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Yan Menü (Mobil) -->
+    <div class="fixed left-0 top-0 bottom-0 z-[60] flex flex-col bg-surface-container-highest shadow-xl w-72 transform -translate-x-full transition-transform duration-300 md:hidden" id="sideNav">
+        <div class="p-6 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-headline-md font-headline-md text-primary">Bozz Auto</h2>
+                    <p class="text-on-surface-variant text-sm mt-1">Premium Detay Stüdyosu</p>
+                </div>
+                <button class="text-on-surface-variant hover:text-primary p-2 -mr-2" id="closeMenuBtn" aria-label="Menüyü Kapat">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-2 flex-grow">
+                <a class="bg-primary text-on-primary rounded-xl py-3 px-4 flex items-center gap-3 font-button text-button" href="#" data-close-menu>
+                    <span class="material-symbols-outlined">home</span>
+                    Ana Sayfa
+                </a>
+                <a class="text-on-surface-variant hover:bg-surface-variant rounded-xl py-3 px-4 flex items-center gap-3 font-button text-button transition-colors" href="#services" data-close-menu>
+                    <span class="material-symbols-outlined">settings_suggest</span>
+                    Hizmetlerimiz
+                </a>
+                <a class="text-on-surface-variant hover:bg-surface-variant rounded-xl py-3 px-4 flex items-center gap-3 font-button text-button transition-colors" href="#about" data-close-menu>
+                    <span class="material-symbols-outlined">info</span>
+                    Hakkımızda
+                </a>
+                <a class="text-on-surface-variant hover:bg-surface-variant rounded-xl py-3 px-4 flex items-center gap-3 font-button text-button transition-colors" href="#contact" data-close-menu>
+                    <span class="material-symbols-outlined">mail</span>
+                    İletişim
+                </a>
+            </div>
+            <button class="w-full font-button text-button bg-primary-container text-black uppercase px-6 py-4 rounded mt-auto hover:bg-[#d66b1a] transition-colors" data-scroll-to="contact" data-close-menu>Randevu Al</button>
+        </div>
+    </div>
+
+    <!-- Hero (Giriş) Alanı -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 w-full h-full z-0 before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-b before:from-background/60 before:via-background/40 before:to-background before:z-10">
+            <img alt="Lüks Araç Detaylandırma" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7y4OkkcduaJGDLqH6vae8ymmKCnoS_R7M--iuLyGcobhHm77YM1NWUQ8VzfXnXHr0r3FkPi3XoA69MypdsHLd_LzMQa-3JPDxmDnAa9_PeIcYpr7HOl9P0HLBmZkAGie09U_spPBUb0ieMvhYLJm8vQJHlzHXtliiDi2wqG2dg-vWvRCarMQtFOolirE1nKP0sh6bmEjPVg1Kamp1AMoCdkn15BFr-vUJnWLLm1uhPxIgOyL6S7E_3g"/>
+        </div>
+        <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto mt-20 w-full">
+            <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-white mb-6 uppercase tracking-tight drop-shadow-lg">BOZZ AUTO STUDIO</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto px-4">Premium Araç Bakım ve Detay</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+                <!-- Butonlar mobilde %100 genişlik alacak (w-full sm:w-auto) -->
+                <button class="w-full sm:w-auto font-button text-button bg-primary-container text-black uppercase px-8 py-4 rounded hover:bg-[#d66b1a] transition-all transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(244,124,32,0.3)]" data-scroll-to="contact">Randevu Al</button>
+                <button class="w-full sm:w-auto font-button text-button text-primary border-2 border-primary-container px-8 py-4 rounded hover:bg-primary-container/10 transition-all backdrop-blur-sm" data-scroll-to="services">Hizmetlerimiz</button>
+            </div>
+        </div>
+        
+        <!-- Kaydırma Göstergesi -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce flex flex-col items-center opacity-70">
+            <span class="font-label-caps text-label-caps text-on-surface-variant mb-2">KAYDIR</span>
+            <span class="material-symbols-outlined text-on-surface-variant">arrow_downward</span>
+        </div>
+    </section>
+
+    <!-- Hizmetler Alanı -->
+    <section class="py-24 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="services">
+        <div class="mb-16 md:mb-24 flex flex-col md:flex-row justify-between items-end gap-8">
+            <div class="max-w-2xl">
+                <span class="font-label-caps text-label-caps text-primary mb-4 block">HİZMETLERİMİZ</span>
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Mükemmellik Detaylarda Gizlidir.</h2>
+                <p class="text-on-surface-variant font-body-lg text-body-lg">Aracınızın ilk günkü ihtişamını geri kazandırmak ve korumak için tasarlanmış premium hizmetlerimiz.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Hizmet Kartı 1 (h-[400px] md:h-[500px] yapıldı) -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="Çelik Rütuş" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt6fm_qmI8QAjSdwd9agwZaHKIfFKi394rw3VSpfnDqBLgzejPrJ3qnXYObEcd2fXssmDlZ2RyhJzi_dspHg8UoTQFtuPIoGRGmKHCLqqeogwIyaGAa0ZCcYu6QUYNacVyTK31Ycs6rvD1X_x3zvsEtklDcPdXlkPRuX31IUIjlMITD4CPsRPzgLaT5x3EscNazQ6Ze490oas85LNIowNi97PV1DF6MOXyimnArR0LUWnPywEYaS2vIA"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">Çelik Rütuş</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Derin çizikler ve boya hasarlarını, orijinal mikron kalınlığına saygı duyarak milimetrik hassasiyetle onarıyoruz.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺2.500</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hizmet Kartı 2 -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="PPF Kaplama" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMhm7O6GTp0des4SwU4LLn9mim9Qjc-OkIpn4kkTXozddnuxLVGNZ4mAw2zj9_EPUAho3ynbBQvHY0MeCwA5UpdJ9dcLyXHbX110KKvV1jKsq__cdW42iL0gNZOAPaiIcBhKFnbB8BCDTOJKEY_s4Uw7kfeYi5GwDFE1SZnHn5O5Yba_mMKt-6I1WR8D_-4VbSt79DEpTV9RjoLDatf81vG9vmfPHRlC40XEFHLuq841h6CkohcqmlQQ"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">PPF Kaplama</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Aracınızın boyasını taş vurukları, çizikler ve çevresel faktörlere karşı zırh gibi koruyan premium şeffaf film uygulaması.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺25.000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hizmet Kartı 3 -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="Göçük Düzeltme" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzzZcpVboO5VV93TH9WM7vqAkvPjD9BiiG2zgssFtBTpNepFMWeLkiUOqsXp7Sp4e8ysawjC0j5b0iuNMCiJLA0y4wj5AqnPKoOg-b1ppP_1QQHS6c1CMZm4sHzP6uCFs8FIn9n3-6u891-PeoTw5OGC-26FSkvCLKchyOQnnpkDwmXHHusX848QpvW_GBvrMi_06ui5WS8PV7zqLLxUV0NyCME-NfunkkG8V7eoFk1_KOphgFSog32g"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">Göçük Düzeltme</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Boyasız göçük düzeltme teknolojisi ile aracınızın orijinalliğini bozmadan park hasarlarını siliyoruz.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺1.500</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hizmet Kartı 4 -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="Lokal Boya" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDm0z9ssvvbRVG2K9-70LnKTofIeBHiXgTyhimj6iapFkRkgaNf3UqutHvtk_RMC__KvHEBqEQQXDlQ7vwLlJ8wiQIyRIs_4Yf9qDcFo2vy5bhL9je02OVlEFA2HpeC111YX6AF9-sfFqTMwXLNCZdsrAXTul0UCiHIDOivCRFhE9gHYrj2w3HTcNJ6vsg4ry55zZnXKSOGePfzS0IJosTEYDxd8QP9iq9tIT2KWQgbe8FSnIgjXq2NA"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">Lokal Boya</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Sadece hasarlı bölgeye odaklanan, fabrikasyon renk koduna birebir uyumlu kusursuz bölgesel boyama.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺4.000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hizmet Kartı 5 -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="Pasta Cila" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvZ_Oi77uz7Ix1gCfc68qE7eubiCS7Ip7VMnR2IBoiv5Dq3XGFwWnvSIvOh7ephwkPd1B0XChScCLuFT_ZV3XCYVi8j8zeUfWMFMJGdv3bZ4ahog4g7rl4VJUiKAd40QFaTJCoe1ps97cXT1A4g9n8dYB0ssiOZyB1pvJh_VDPojTq18qKOz9TmrXHdCxDB2C1V4u0LjwQwNw9nckOjg__cDWSX_kDsDqRp7oibjyI9fFeeCh0fhbsVQ"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">Pasta Cila</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Çok aşamalı polisaj işlemi ile kılcal çizikleri gidererek derin, ıslak bir parlaklık yaratıyoruz.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺5.000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hizmet Kartı 6 -->
+            <div class="group bg-surface rounded border border-[#2A2A2A] overflow-hidden hover:border-outline-variant transition-all duration-500 rim-light-hover relative flex flex-col h-[400px] md:h-[500px]">
+                <div class="h-[60%] overflow-hidden relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10"></div>
+                    <img alt="Deri Boyama" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMyzX86tjsRqDXbWxg68rVV7a_0fBYxHT01VKcHi5kv9v4oHRrAVHDytNB2zE43Swhx3HTSESsHrkWcclc7jB4W7vwKXByFpeJo_f5Lf1OnL9-v_k8c3ais2MjN96YiWZEcHPI1KsZms35G7EVFcuaqtSUzeg1VsLz-BWdk8WC7tXwqwXhmjj15C1OEsEYpGiL4rEO6S6rzCgaAoHjm9jTxj293wlLacyaCa_Ob4v4XnSvedLJQpdfzA"/>
+                </div>
+                <div class="p-6 flex-grow flex flex-col relative z-20 -mt-10 bg-gradient-to-b from-transparent to-surface h-full">
+                    <h3 class="font-headline-md text-xl md:text-[24px] text-white mb-2 group-hover:text-primary transition-colors">Deri Boyama</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 flex-grow">Aşınmış deri iç trimleri ve koltukları orijinal fabrikasyon dokusuyla yeniden hayata döndürüyoruz.</p>
+                    <div class="flex justify-between items-center mt-auto pt-4 border-t border-[#2A2A2A]">
+                        <span class="font-label-caps text-label-caps text-tertiary">BAŞLANGIÇ</span>
+                        <span class="font-label-caps text-label-caps text-primary">₺3.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hızlı İletişim / WhatsApp Alanı -->
+    <section class="py-24 md:py-32 relative overflow-hidden bg-surface-container-lowest border-y border-[#2A2A2A]" id="contact">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F47C20 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+            <span class="font-label-caps text-label-caps text-primary mb-4 block">DOĞRUDAN İLETİŞİM</span>
+            <h2 class="font-headline-lg text-[28px] leading-tight md:text-headline-lg text-white mb-6">Aracınızdaki Kusursuz Değişime Hazır Mısınız?</h2>
+            <p class="text-on-surface-variant font-body-lg text-base md:text-body-lg mb-10 max-w-2xl mx-auto px-4">İhtiyaçlarınızı belirleyelim ve aracınızın potansiyelini ortaya çıkaracak en uygun restorasyon planını birlikte oluşturalım. Fiyat bilgisi ve randevu için bize doğrudan WhatsApp üzerinden ulaşabilirsiniz.</p>
+            
+            <div class="flex justify-center px-4">
+                <!-- WhatsApp Butonu Mobilde %100 genişlik -->
+                <a href="https://wa.me/905074240241?text=Merhaba,%20aracım%20için%20hizmetleriniz%20hakkında%20bilgi%20almak%20ve%20randevu%20oluşturmak%20istiyorum." target="_blank" rel="noopener" class="w-full sm:w-auto group flex items-center justify-center gap-3 font-button text-sm md:text-button bg-[#25D366] text-white uppercase px-6 py-4 md:px-10 md:py-5 rounded hover:bg-[#20b858] transition-all transform hover:scale-105 active:scale-95 shadow-[0_4px_20px_0_rgba(37,211,102,0.3)] hover:shadow-[0_6px_25px_rgba(37,211,102,0.4)]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 md:w-7 md:h-7">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    WhatsApp'tan İletişime Geçin
+                </a>
+            </div>
+            <p class="text-on-surface-variant/60 text-xs md:text-sm mt-6 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[16px] md:text-[18px] text-primary">speed</span>
+                Uzman ekibimiz size en kısa sürede dönüş yapacaktır.
+            </p>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/20 pt-16 pb-8" id="about">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter mb-16">
+            <div class="md:col-span-2">
+                <a class="font-headline-md text-headline-md text-primary mb-4 block" data-scroll-to-top="" href="#">BOZZ AUTO</a>
+                <p class="text-on-surface-variant font-body-md text-body-md max-w-sm">
+                    Premium araç detaylandırma ve restorasyon stüdyosu. Her araca bir başyapıt gibi yaklaşıyor, tavizsiz kalite ve detaylara titizlikle önem veriyoruz.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-label-caps text-label-caps text-white mb-6">HİZMETLER</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" data-scroll-to="services" href="#services">Çelik Rütuş</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" data-scroll-to="services" href="#services">PPF Kaplama</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" data-scroll-to="services" href="#services">Göçük Düzeltme</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" data-scroll-to="services" href="#services">Lokal Boya</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" data-scroll-to="services" href="#services">Deri Boyama</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-caps text-label-caps text-white mb-6">İLETİŞİM</h4>
+                <ul class="space-y-4 text-on-surface-variant font-body-md text-body-md text-sm md:text-base">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl shrink-0 mt-1">location_on</span>
+                        <span>Söğütlüçeşme Mahallesi Fevziçakmak Caddesi, Yıldırım Sk. No:3, 34295 Küçükçekmece</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl shrink-0">call</span>
+                        +90 (507) 424 02 41
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl shrink-0">mail</span>
+                        info@bozzauto.com
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop border-t border-[#2A2A2A] pt-8 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 text-center md:text-left">
+            <p class="font-label-caps text-label-caps text-on-surface-variant">© 2026 BOZZ AUTO STUDIO. TÜM HAKLARI SAKLIDIR.</p>
+            
+            <!-- Sosyal Medya Butonları -->
+            <div class="flex gap-6 md:gap-5 items-center justify-center">
+                <!-- Instagram -->
+                <a class="group relative text-on-surface-variant hover:text-[#E1306C] transition-all duration-300 transform hover:scale-110" data-social="Instagram" href="https://www.instagram.com/bozzautokuafor/" rel="noopener" target="_blank" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                
+                <!-- Google Haritalar -->
+                <a class="group relative text-on-surface-variant hover:text-[#4285F4] transition-all duration-300 transform hover:scale-110" data-social="Haritalar" href="https://maps.app.goo.gl/5PdcLgbhsLMLHCRr7" rel="noopener" target="_blank" aria-label="Google Haritalar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                </a>
+
+                <!-- WhatsApp -->
+                <a class="group relative text-on-surface-variant hover:text-[#25D366] transition-all duration-300 transform hover:scale-110" data-social="WhatsApp" href="https://wa.me/905074240241?text=Merhaba,%20hizmetleriniz%20hakkında%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank" aria-label="WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Özel JavaScript Dosyamız -->
+    <script src="script.js"></script>
+</body>
+</html>
